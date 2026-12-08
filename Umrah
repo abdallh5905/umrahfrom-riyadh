@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075e45">
+  <title>تواصل معنا عبر واتساب</title>
+  <style>
+    :root {
+      --green: #087f5b;
+      --green-dark: #075e45;
+      --green-soft: #eaf7f0;
+      --ink: #172b24;
+      --muted: #64736c;
+      --line: #e5ece8;
+      --bg: #f3f7f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 22px;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at top, #e5f4ec 0, var(--bg) 48%, #f8faf9 100%);
+      color: var(--ink); font-family: Tahoma, Arial, sans-serif;
+    }
+    .card {
+      width: min(100%, 440px); padding: 30px 24px 24px;
+      background: #fff; border: 1px solid rgba(7,94,69,.08);
+      border-radius: 24px; box-shadow: 0 18px 55px rgba(20,55,40,.10);
+      text-align: center;
+    }
+    .mark {
+      width: 68px; height: 68px; margin: 0 auto 18px;
+      display: grid; place-items: center; border-radius: 22px;
+      color: #fff; background: linear-gradient(145deg, #25d366, #078b5b);
+      box-shadow: 0 9px 22px rgba(37,211,102,.24);
+      font-size: 34px; font-weight: bold;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(22px, 6vw, 27px); }
+    .intro { margin: 0 auto 24px; max-width: 330px; color: var(--muted); line-height: 1.9; font-size: 15px; }
+    .primary, .secondary, .copy {
+      width: 100%; min-height: 54px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font: inherit; font-size: 16px; font-weight: bold; text-decoration: none;
+      cursor: pointer; transition: transform .15s ease, background .15s ease;
+    }
+    .primary { color: #fff; background: #20bd5a; border: 0; box-shadow: 0 8px 18px rgba(32,189,90,.18); }
+    .primary:hover { background: #159e49; }
+    .secondary { margin-top: 11px; color: var(--green-dark); background: var(--green-soft); border: 1px solid #d5eee0; }
+    .copy { margin-top: 10px; color: #43534b; background: #fff; border: 1px solid var(--line); font-size: 14px; min-height: 46px; }
+    .primary:active, .secondary:active, .copy:active { transform: scale(.985); }
+    .help {
+      margin-top: 22px; padding: 16px; text-align: right;
+      background: #f8faf9; border: 1px solid var(--line); border-radius: 15px;
+    }
+    .help h2 { margin: 0 0 8px; font-size: 15px; }
+    .help p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .status { min-height: 22px; margin-top: 10px; color: var(--green-dark); font-size: 12px; }
+    .footer { margin-top: 16px; color: #93a099; font-size: 11px; }
+    @media (max-width: 360px) {
+      body { padding: 12px; }
+      .card { padding: 25px 17px 20px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">◉</div>
+    <h1>تواصل معنا عبر واتساب</h1>
+    <p class="intro">اضغط على الزر لبدء المحادثة مع فريق خدمة العملاء. سيتم تحويلك بالتناوب إلى أحد رقمي التواصل.</p>
+
+    <a class="primary" id="openWhatsApp" href="https://wa.me/966574271004" target="_blank" rel="noopener">
+      <span aria-hidden="true">◉</span>
+      <span>فتح المحادثة على واتساب</span>
+    </a>
+
+    <a class="secondary" id="webWhatsApp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">
+      فتح واتساب ويب
+    </a>
+
+    <button class="copy" id="copyNumber" type="button">نسخ رقم التواصل</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <section class="help">
+      <h2>إذا لم يفتح التطبيق تلقائيًا</h2>
+      <p>
+        1. اضغط «فتح المحادثة على واتساب» وانتظر ظهور صفحة واتساب.<br>
+        2. إذا لم يفتح التطبيق، اختر «المتابعة إلى الدردشة» أو استخدم «فتح واتساب ويب».<br>
+        3. يمكنك نسخ رقم التواصل وحفظه ثم بدء محادثة جديدة من داخل واتساب.
+      </p>
+    </section>
+    <div class="footer">نحن هنا لمساعدتك والرد على استفساراتك</div>
+  </main>
+
+  <script>
+    const numbers = ["966574271004", "966555798218"];
+    const message = "السلام عليكم، أريد الاستفسار عن الرحلات.";
+    const key = "whatsapp_rotation_next";
+    let currentNumber = numbers[0];
+
+    function chooseNextNumber() {
+      let index = Number.parseInt(localStorage.getItem(key) || "0", 10);
+      if (!Number.isInteger(index) || index < 0 || index >= numbers.length) index = 0;
+
+      currentNumber = numbers[index];
+      localStorage.setItem(key, String((index + 1) % numbers.length));
+
+      const encodedMessage = encodeURIComponent(message);
+      const chatUrl = "https://wa.me/" + currentNumber + "?text=" + encodedMessage;
+
+      document.getElementById("openWhatsApp").href = chatUrl;
+      document.getElementById("webWhatsApp").href =
+        "https://web.whatsapp.com/send?phone=" + currentNumber +
+        "&text=" + encodedMessage;
+
+      document.getElementById("copyNumber").textContent =
+        "نسخ رقم التواصل: +" + currentNumber;
+    }
+
+    // يتم اختيار الرقم عند الضغط على زر المحادثة فقط، وليس بمجرد فتح الصفحة.
+    document.getElementById("openWhatsApp").addEventListener("click", function () {
+      chooseNextNumber();
+    });
+
+    document.getElementById("webWhatsApp").addEventListener("click", function () {
+      // يضمن أن رابط واتساب ويب يستخدم نفس الرقم المعروض للزيارة الحالية.
+      this.href = "https://web.whatsapp.com/send?phone=" + currentNumber +
+        "&text=" + encodeURIComponent(message);
+    });
+
+    document.getElementById("copyNumber").addEventListener("click", async function () {
+      const digits = currentNumber.replace(/^966/, "0");
+      try {
+        await navigator.clipboard.writeText(digits);
+        document.getElementById("status").textContent = "تم نسخ الرقم: " + digits;
+      } catch (e) {
+        document.getElementById("status").textContent =
+          "رقم التواصل: " + digits + " — اضغط مطولًا لنسخه.";
+      }
+    });
+
+    chooseNextNumberPreview();
+
+    function chooseNextNumberPreview() {
+      let index = Number.parseInt(localStorage.getItem(key) || "0", 10);
+      if (!Number.isInteger(index) || index < 0 || index >= numbers.length) index = 0;
+      currentNumber = numbers[index];
+      document.getElementById("webWhatsApp").href =
+        "https://web.whatsapp.com/send?phone=" + currentNumber +
+        "&text=" + encodeURIComponent(message);
+      document.getElementById("copyNumber").textContent =
+        "نسخ رقم التواصل: +" + currentNumber;
+    }
+  </script>
+</body>
+</html>

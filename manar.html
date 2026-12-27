@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تنظيم رحلات عمرة من الرياض | تواصل معنا</title>
+    <meta name="description" content="رحلات عمرة من الرياض إلى مكة المكرمة — باصات حديثة موديل 2026 مكيّفة، وفنادق قريبة من الحرم." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#064e3b" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
     <!-- بكسل تيك توك: منارات مكة -->
+    <link rel="preconnect" href="https://analytics.tiktok.com">
     <script>
     !function (w, d, t) {
       w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
@@ -17,26 +26,19 @@
       var WA_URL = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT);
       var waGone = false;
       function waGo() { if (!waGone) { waGone = true; window.location.href = WA_URL; } }
+      // لحظة ما البكسل يبعت حدث Contact: افتح الواتساب فورًا
+      if (navigator.sendBeacon) {
+        var waBeacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function (u, d) {
+          var ok = waBeacon(u, d);
+          if (ok && typeof d === 'string' && d.indexOf('"event":"Contact"') > -1) setTimeout(waGo, 0);
+          return ok;
+        };
+      }
       ttq.track("Contact", { content_name: "whatsapp" });
-      // أول ما البكسل يحمّل ويبعت الحدث: افتح الواتساب
+      // احتياطي لو المتصفح بيبعت بطريقة تانية
       document.querySelector('script[src*="pixel/events.js"]').addEventListener("load", function () { setTimeout(waGo, 900); });
-      setTimeout(waGo, 3000);     // احتياطي لو البكسل اتأخر أو اتمنع
-    </script>
-
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>تنظيم رحلات عمرة من الرياض | تواصل معنا</title>
-    <meta name="description" content="رحلات عمرة من الرياض إلى مكة المكرمة — باصات حديثة موديل 2026 مكيّفة، فنادق قريبة من الحرم، والدفع عند الركوب بدون مقدم." />
-    <meta name="robots" content="noindex, follow" />
-    <meta name="theme-color" content="#064e3b" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
-
-    <!-- تحويل فوري على واتساب قبل تحميل أي شيء -->
-    <script>
-      var WA_NUMBER = '966593763916';
-      var WA_TEXT = 'السلام عليكم، أريد الاستفسار عن تنظيم رحلات عمرة من الرياض';
-      var WA_URL = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(WA_TEXT);
-      window.location.replace(WA_URL);
+      setTimeout(waGo, 2500);     // لو البكسل اتأخر أو اتمنع
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,13 +153,12 @@
 
       <p class="lead">
         باصات موديل <b>2026</b> مكيّفة بالكامل، وفنادق مختارة على خطوات من الحرم.
-        باقات اقتصادية و VIP — والدفع عند الركوب بدون أي مقدّم.
+        باقات اقتصادية و VIP.
       </p>
 
       <ul class="chips">
         <li><i class="fa-solid fa-bus" aria-hidden="true"></i> باص 49 مقعد &nbsp;•&nbsp; VIP 30 مقعد</li>
         <li><i class="fa-solid fa-hotel" aria-hidden="true"></i> فنادق 3 – 5 نجوم</li>
-        <li><i class="fa-solid fa-wallet" aria-hidden="true"></i> بدون مقدّم</li>
       </ul>
 
       <div class="cta">
@@ -176,13 +177,5 @@
       <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
 
-    <script>
-      // محاولة تحويل إضافية بعد اكتمال التحميل (لو منع المتصفح التحويل المبكر)
-      (function () {
-        var btn = document.getElementById('waBtn');
-        if (btn) btn.href = WA_URL;
-        setTimeout(function () { window.location.href = WA_URL; }, 1200);
-      })();
-    </script>
   </body>
 </html>
